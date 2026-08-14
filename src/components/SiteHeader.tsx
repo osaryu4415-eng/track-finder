@@ -7,9 +7,14 @@ export function SiteHeader() {
         <Link href="/" className="text-sm font-bold text-slate-900">
           🏃 Track Finder
         </Link>
-        <Link href="/favorites" className="text-sm text-rose-500 hover:underline">
-          ♥ お気に入り
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link href="/calendar" className="text-sm text-slate-600 hover:underline">
+            📅 カレンダー
+          </Link>
+          <Link href="/favorites" className="text-sm text-rose-500 hover:underline">
+            ♥ お気に入り
+          </Link>
+        </div>
       </div>
     </div>
   );
