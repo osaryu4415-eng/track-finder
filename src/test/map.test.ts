@@ -53,19 +53,19 @@ describe('地図: 検索フィルタと地図表示の一致', () => {
   });
 
   it('非公認施設も地図に表示できる（公認/非公認はピン化の条件にならない）', () => {
-    // 非公認は全16件。うち1件(関西大学千里山中央グランド)は大学施設のため
-    // 既定検索では除外され15件になる。除外の理由は「非公認だから」ではない。
-    expect(facilities.filter((f) => f.facilityType === 'nonCertified').length).toBe(16);
+    // 非公認は全18件。うち1件(関西大学千里山中央グランド)は大学施設のため
+    // 既定検索では除外され17件になる。除外の理由は「非公認だから」ではない。
+    expect(facilities.filter((f) => f.facilityType === 'nonCertified').length).toBe(18);
 
     const defaultSearch = searchFacilitiesInMemory(facilities, { facilityType: 'nonCertified' });
-    expect(defaultSearch.length).toBe(15);
+    expect(defaultSearch.length).toBe(17);
     expect(defaultSearch.every((f) => !f.universityRelated)).toBe(true);
 
     const withUniversity = searchFacilitiesInMemory(facilities, {
       facilityType: 'nonCertified',
       excludeUniversity: false,
     });
-    expect(withUniversity.length).toBe(16);
+    expect(withUniversity.length).toBe(18);
 
     // 座標の有無だけがピン化の条件。
     const pins = mapPins(defaultSearch);

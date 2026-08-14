@@ -327,6 +327,174 @@
     "lastCheckedAt": "2026-08-14T00:00:00.000"
   },
   {
+    "id": "higashi-shinkoiwa",
+    "name": "東新小岩運動場",
+    "officialName": null,
+    "aliases": [],
+    "prefectureCode": "13",
+    "prefectureName": "東京都",
+    "city": "葛飾区",
+    "address": "東京都葛飾区東新小岩1丁目18番1号",
+    "postalCode": null,
+    "phone": "03-3695-8221",
+    "latitude": null,
+    "longitude": null,
+    "coordinatesApproximate": true,
+    "facilityType": "nonCertified",
+    "certificationClass": null,
+    "certificationText": null,
+    "jaafNumber": null,
+    "jaafValidFrom": null,
+    "jaafValidUntil": null,
+    "ownership": "unknown",
+    "universityRelated": false,
+    "needsOwnershipReview": false,
+    "excludeFromDefaultSearch": false,
+    "status": "unknown",
+    "suspendedFrom": null,
+    "suspendedUntil": null,
+    "suspensionReason": null,
+    "track": {
+      "trackType": "other",
+      "has400mTrack": false,
+      "trackLength": null,
+      "lanes": null,
+      "surface": null,
+      "lighting": true
+    },
+    "usage": {
+      "individualUse": true,
+      "generalUse": null,
+      "openingHours": "9:00〜21:00",
+      "closedDays": "毎月第1水曜日",
+      "reservationUrl": "https://www.city.katsushika.lg.jp/tourism/1002753/1030217/1032636.html",
+      "reservationRequired": true
+    },
+    "fees": [
+      {
+        "kind": "individual",
+        "amount": 300,
+        "unit": "1回（高校生相当以上）",
+        "target": null,
+        "conditions": null,
+        "description": "高校生相当以上300円／小中学生100円",
+        "sourceUrl": "https://www.city.katsushika.lg.jp/tourism/1002753/1030217/1032636.html",
+        "verification": "officialVerified",
+        "checkedAt": null
+      },
+      {
+        "kind": "rental",
+        "amount": null,
+        "unit": null,
+        "target": null,
+        "conditions": null,
+        "description": "フィールド各回3,300円。トラック及びフィールド 午前16,900円／午後22,300円／夜間19,300円／全日52,700円",
+        "sourceUrl": "https://www.city.katsushika.lg.jp/tourism/1002753/1030217/1032636.html",
+        "verification": "officialVerified",
+        "checkedAt": null
+      },
+      {
+        "kind": "night",
+        "amount": null,
+        "unit": null,
+        "target": null,
+        "conditions": null,
+        "description": "照明施設（1回30分につき） 全灯点灯1,700円／全灯時の56%点灯950円",
+        "sourceUrl": "https://www.city.katsushika.lg.jp/tourism/1002753/1030217/1032636.html",
+        "verification": "officialVerified",
+        "checkedAt": null
+      }
+    ],
+    "feeNote": "個人利用は毎週火・木曜日 9:00〜21:00（最終受付20:15）、1回2時間以内。陸上競技種目のみ。",
+    "operator": "葛飾区",
+    "officialUrl": "https://www.city.katsushika.lg.jp/tourism/1002753/1030217/1032636.html",
+    "officialAvailabilityUrl": null,
+    "verification": "officialVerified",
+    "sources": [
+      {
+        "type": "officialFacility",
+        "name": "東新小岩運動場（葛飾区）",
+        "url": "https://www.city.katsushika.lg.jp/tourism/1002753/1030217/1032636.html",
+        "checkedAt": "2026-08-15T00:00:00.000",
+        "isPrimary": true
+      }
+    ],
+    "lastCheckedAt": "2026-08-15T00:00:00.000"
+  },
+  {
+    "id": "wadabori-2",
+    "name": "和田堀公園第２陸上競技場",
+    "officialName": "第2競技場",
+    "aliases": [],
+    "prefectureCode": "13",
+    "prefectureName": "東京都",
+    "city": "杉並区",
+    "address": "東京都杉並区",
+    "postalCode": null,
+    "phone": "03-3313-4247",
+    "latitude": null,
+    "longitude": null,
+    "coordinatesApproximate": true,
+    "facilityType": "nonCertified",
+    "certificationClass": null,
+    "certificationText": null,
+    "jaafNumber": null,
+    "jaafValidFrom": null,
+    "jaafValidUntil": null,
+    "ownership": "unknown",
+    "universityRelated": false,
+    "needsOwnershipReview": false,
+    "excludeFromDefaultSearch": false,
+    "status": "unknown",
+    "suspendedFrom": null,
+    "suspendedUntil": null,
+    "suspensionReason": null,
+    "track": {
+      "trackType": "track400",
+      "has400mTrack": true,
+      "trackLength": null,
+      "lanes": null,
+      "surface": null,
+      "lighting": null
+    },
+    "usage": {
+      "individualUse": true,
+      "generalUse": null,
+      "openingHours": null,
+      "closedDays": "毎週月曜日（整備日）。団体利用・優先利用がある日",
+      "reservationUrl": null,
+      "reservationRequired": null
+    },
+    "fees": [
+      {
+        "kind": "rental",
+        "amount": null,
+        "unit": null,
+        "target": null,
+        "conditions": null,
+        "description": "団体貸切利用（有料）: 都内小中学校 午前5,900円／午後7,900円。準ずるもの 午前8,900円／午後11,900円。その他 午前19,800円／午後26,500円",
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/wadabori/facility/index.html",
+        "verification": "officialVerified",
+        "checkedAt": null
+      }
+    ],
+    "feeNote": "個人利用料金は公式サイトに記載なし。",
+    "operator": "公益財団法人東京都公園協会",
+    "officialUrl": "https://www.tokyo-park.or.jp/park/wadabori/facility/index.html",
+    "officialAvailabilityUrl": null,
+    "verification": "officialVerified",
+    "sources": [
+      {
+        "type": "officialFacility",
+        "name": "施設案内｜和田堀公園（東京都公園協会）",
+        "url": "https://www.tokyo-park.or.jp/park/wadabori/facility/index.html",
+        "checkedAt": "2026-08-15T00:00:00.000",
+        "isPrimary": true
+      }
+    ],
+    "lastCheckedAt": "2026-08-15T00:00:00.000"
+  },
+  {
     "id": "todoroki",
     "name": "等々力陸上競技場",
     "officialName": "Uvanceとどろきスタジアム by Fujitsu",

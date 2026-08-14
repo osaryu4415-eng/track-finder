@@ -26,7 +26,7 @@ export default function OpengraphImage() {
           flexDirection: 'column',
           justifyContent: 'center',
           position: 'relative',
-          background: 'linear-gradient(135deg, #0c4a6e 0%, #075985 55%, #0369a1 100%)',
+          background: 'linear-gradient(135deg, #064e3b 0%, #047857 55%, #059669 100%)',
           fontFamily: 'sans-serif',
           overflow: 'hidden',
         }}
@@ -67,11 +67,11 @@ export default function OpengraphImage() {
             </div>
           </div>
 
-          <div style={{ display: 'flex', fontSize: 46, color: '#e0f2fe', marginTop: 24, fontWeight: 600 }}>
+          <div style={{ display: 'flex', fontSize: 46, color: '#d1fae5', marginTop: 24, fontWeight: 600 }}>
             全国の陸上競技場を探す
           </div>
 
-          <div style={{ display: 'flex', fontSize: 27, color: '#bae6fd', marginTop: 28, lineHeight: 1.5 }}>
+          <div style={{ display: 'flex', fontSize: 27, color: '#a7f3d0', marginTop: 28, lineHeight: 1.5 }}>
             JAAF公認・非公認の競技場を、個人利用の可否・料金・利用時間から検索
           </div>
 

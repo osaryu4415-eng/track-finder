@@ -3,10 +3,10 @@
 全国の陸上競技場を検索できるWebアプリ。Flutter版（`../track_finder`）からの移行プロジェクト。
 Flutter版は変更・削除せず、データソース兼参考実装として残している。今後はこちらのWeb版をメインとして開発する。
 
-## 施設数について：449件と443件はなぜ違うか
+## 施設数について：449件と445件はなぜ違うか
 
 JAAF（日本陸上競技連盟）の「都道府県別公認陸上競技場一覧表」に載っている施設は**449件**。
-このアプリに登録されている施設は**443件**。この2つの数字は次の理由で一致しない。
+このアプリに登録されている施設は**445件**。この2つの数字は次の理由で一致しない。
 
 | 区分 | 件数 | 説明 |
 |---|---|---|
@@ -15,8 +15,8 @@ JAAF（日本陸上競技連盟）の「都道府県別公認陸上競技場一�
 | JAAF一覧・未確定候補 (`candidateUnconfirmed`) | 24 | 名称が似た登録済み施設があるが、市区町村レベルで確証が取れず**公認番号を付与していない**（推測はしない） |
 | **JAAF一覧 合計** | **449** | |
 | Web版・JAAF番号を持つ施設 | 425 | 上記 375 + 50 |
-| Web版・JAAF一覧に無い独自登録施設 | 18 | 個別調査で見つけた非公認施設・公認種別未確定施設など |
-| **Web版 登録施設 合計** | **443**（公認427 / 非公認16 / 大学関連28） | |
+| Web版・JAAF一覧に無い独自登録施設 | 20 | 個別調査で見つけた非公認施設・公認種別未確定施設など（東新小岩運動場・和田堀公園第２陸上競技場を含む） |
+| **Web版 登録施設 合計** | **445**（公認427 / 非公認18 / 大学関連28） | |
 
 この分類は `data/jaaf-reconciliation.json`（`../track_finder/tool/import_jaaf.dart --emit-reconciliation` の出力）で
 再現できる。`npm run reconciliation-report` / `npm run audit-data` で自動検証している。
@@ -28,7 +28,7 @@ JAAF（日本陸上競技連盟）の「都道府県別公認陸上競技場一�
 ## データモデルの原則
 
 - `facilityType`: `certified`（公認）／`nonCertified`（非公認）を明確に区別する。JAAF一覧に載っていること自体を
-  検索対象の条件にはしていない（非公認16件も通常検索対象。大学関連施設のみ既定で除外）
+  検索対象の条件にはしていない（非公認18件も通常検索対象。大学関連施設のみ既定で除外）
 - 大学施設は `universityRelated=true` としてDBに保持したまま、`excludeFromDefaultSearch` で通常検索から外す。
   `usage.generalUse === true` が公式確認できた場合のみ通常検索に戻る（固定値ではなく `universityRelated && generalUse !== true` から都度算出）
 - `usage.individualUse` / `track.lighting` / 料金などは `true`（確認済み・可能）／`false`（確認済み・不可）／`null`（公式記載なし）の3値。
@@ -153,7 +153,7 @@ dart run tool/import_jaaf.dart <jaaf-list.txt> --emit-reconciliation ../track-fi
 npm test                       # Vitest
 npm run build                  # production build
 npm run lint                   # ESLint
-npm run audit-data             # 443施設の完全監査（重複・矛盾・URL形式・null/false混同の静的検査など）
+npm run audit-data             # 445施設の完全監査（重複・矛盾・URL形式・null/false混同の静的検査など）
 npm run reconciliation-report  # JAAF449件とWeb施設の詳細な突き合わせ（施設名・都道府県・マッチ方法つき）
 npm run validate-data          # ID/JAAF番号の重複・449件との整合性を検証
 npm run check-production-env   # 本番デプロイに必要な環境変数の設定漏れを検出
@@ -177,7 +177,9 @@ npm run check-production-env   # 本番デプロイに必要な環境変数の�
 - カレンダー（`/calendar`。Flutter版 `features/calendar` の移植。月表示・日別の空き状況・自分の練習予定。
   カレンダーに表示する施設はお気に入りとは別のlocalStorageキーで管理する。
   **空き状況は開発用のサンプルデータ**（`src/lib/sampleAvailability.ts`、実際の自動取得Collectorは未実装）で、
-  画面にも常時その旨を明示する。自分の練習予定はlocalStorageに保存され、サーバー同期は無い
+  画面にも常時その旨を明示する。60秒ごとに自動更新（`src/lib/useAutoRefresh.ts`）し「最終更新」時刻を表示する
+  （値自体は日付から決定的に決まるため変わらないが、実データCollector導入後も同じ仕組みでポーリングできる）。
+  自分の練習予定はlocalStorageに保存され、サーバー同期は無い
 - `/admin/completeness`（データ調査の優先順位ツール。値を書き換える機能ではなく、次にどの施設のどの項目を
   公式サイトで確認すべきかを表示するだけ。本番では認証必須）
 

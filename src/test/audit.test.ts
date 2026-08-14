@@ -69,8 +69,8 @@ describe('完全監査（scripts/audit-data.ts と同じ観点をテストにも
 describe('非公認施設が公認施設と同じフィールドで管理されている（Phase3）', () => {
   const nonCertified = facilities.filter((f) => f.facilityType === 'nonCertified');
 
-  it('非公認施設が16件存在し、単純な「JAAF一覧に無い=非公認」だけでなく facilityType で明示的に管理されている', () => {
-    expect(nonCertified.length).toBe(16);
+  it('非公認施設が18件存在し、単純な「JAAF一覧に無い=非公認」だけでなく facilityType で明示的に管理されている', () => {
+    expect(nonCertified.length).toBe(18);
     for (const f of nonCertified) {
       expect(f.certificationClass).toBeNull();
       expect(f.jaafNumber).toBeNull();

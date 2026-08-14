@@ -7,6 +7,7 @@ import { useCalendarFacilities } from '@/lib/useCalendarFacilities';
 import { useFavorites } from '@/lib/useFavorites';
 import { usePersonalEvents } from '@/lib/usePersonalEvents';
 import { sampleAvailabilityDayFor } from '@/lib/sampleAvailability';
+import { useAutoRefresh } from '@/lib/useAutoRefresh';
 import { resolveFacilityDayStatus, hasData, isBookable, type AvailabilityStatus } from '@/types/availability';
 import { StatusChip, StatusDot } from '@/components/StatusChip';
 import type { Facility } from '@/types/facility';
@@ -53,6 +54,11 @@ export function CalendarView() {
   const { ids: calendarIds, ready: calendarReady, isSelected, toggle } = useCalendarFacilities();
   const { ids: favoriteIds } = useFavorites();
   const { onDate, add, remove } = usePersonalEvents();
+  // サンプル空き状況を定期的に再取得したように見せる（値そのものは日付から
+  // 決定的に決まるため変わらないが、fetchedAtが更新され続けることを
+  // 「最終更新」表示で可視化する。実データCollector導入後も同じ仕組みで
+  // ポーリングできる）。
+  const lastUpdated = useAutoRefresh(60_000);
 
   const [monthSpan, setMonthSpan] = useState<1 | 2>(1);
   const [anchor, setAnchor] = useState(() => {
@@ -85,15 +91,29 @@ export function CalendarView() {
   return (
     <div>
       <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
-        ⚠ 空き状況は<strong>サンプルデータ</strong>です。公式の空き状況ページ（施設詳細から確認できます）で
-        実際の空き状況をご確認ください。
+        <div className="flex items-center justify-between gap-2">
+          <span>
+            ⚠ 空き状況は<strong>サンプルデータ</strong>です。公式の空き状況ページ（施設詳細から確認できます）で
+            実際の空き状況をご確認ください。
+          </span>
+          <span
+            className="flex shrink-0 items-center gap-1 text-amber-600"
+            title="1分ごとに自動更新しています"
+          >
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-500" />
+            </span>
+            最終更新 {lastUpdated.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+          </span>
+        </div>
       </div>
 
       <div className="mt-3 flex items-center justify-between">
         <button
           type="button"
           onClick={() => setPickerOpen((v) => !v)}
-          className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-sm font-semibold text-sky-700"
+          className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-sm font-semibold text-emerald-700"
         >
           🏟{' '}
           <span className="truncate">
@@ -148,7 +168,7 @@ export function CalendarView() {
                   key={n}
                   type="button"
                   onClick={() => setMonthSpan(n)}
-                  className={`rounded-md px-3 py-1 ${monthSpan === n ? 'bg-sky-600 text-white' : 'text-slate-600'}`}
+                  className={`rounded-md px-3 py-1 ${monthSpan === n ? 'bg-emerald-600 text-white' : 'text-slate-600'}`}
                 >
                   {n}ヶ月
                 </button>
@@ -207,7 +227,7 @@ export function CalendarView() {
               <button
                 type="button"
                 onClick={() => setAddingEvent((v) => !v)}
-                className="text-xs text-sky-600 hover:underline"
+                className="text-xs text-emerald-600 hover:underline"
               >
                 {addingEvent ? '閉じる' : '+ 予定を追加'}
               </button>
@@ -225,23 +245,23 @@ export function CalendarView() {
             )}
 
             {eventsToday.map((e) => (
-              <div key={e.id} className="mb-2 rounded-lg bg-sky-50 p-3">
+              <div key={e.id} className="mb-2 rounded-lg bg-emerald-50 p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-bold text-sky-800">🏃 自分の予定</p>
-                    <p className="mt-1 text-sm font-semibold text-sky-900">
+                    <p className="text-xs font-bold text-emerald-800">🏃 自分の予定</p>
+                    <p className="mt-1 text-sm font-semibold text-emerald-900">
                       {new Date(e.start).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })}〜
                       {new Date(e.end).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })}{' '}
                       {e.title}
                     </p>
                     {e.description && (
-                      <p className="mt-1 whitespace-pre-line text-xs text-sky-800">{e.description}</p>
+                      <p className="mt-1 whitespace-pre-line text-xs text-emerald-800">{e.description}</p>
                     )}
                   </div>
                   <button
                     type="button"
                     onClick={() => remove(e.id)}
-                    className="shrink-0 text-xs text-sky-700 hover:underline"
+                    className="shrink-0 text-xs text-emerald-700 hover:underline"
                   >
                     削除
                   </button>
@@ -313,8 +333,8 @@ function MonthGrid({
               type="button"
               onClick={() => onSelect(date)}
               className={`flex flex-col items-center rounded-lg py-1.5 ${
-                isSelected ? 'bg-sky-100' : 'hover:bg-slate-50'
-              } ${isToday && !isSelected ? 'ring-1 ring-sky-400' : ''}`}
+                isSelected ? 'bg-emerald-100' : 'hover:bg-slate-50'
+              } ${isToday && !isSelected ? 'ring-1 ring-emerald-400' : ''}`}
             >
               <span
                 className={`text-xs ${isSelected ? 'font-bold' : 'font-medium'} ${
@@ -450,7 +470,7 @@ function AddEventForm({
       />
       <button
         type="submit"
-        className="rounded bg-sky-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-sky-700"
+        className="rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
       >
         追加
       </button>

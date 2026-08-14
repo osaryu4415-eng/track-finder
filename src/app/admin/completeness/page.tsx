@@ -21,7 +21,7 @@ export default async function CompletenessPage(
 
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
-      <Link href="/" className="text-sm text-sky-600 hover:underline">
+      <Link href="/" className="text-sm text-emerald-600 hover:underline">
         ← 検索に戻る
       </Link>
       <h1 className="mt-3 mb-2 text-xl font-bold text-slate-900">データ調査の優先順位</h1>
@@ -49,7 +49,7 @@ export default async function CompletenessPage(
             {prioritized.map(({ facility, completeness }) => (
               <tr key={facility.id} className="border-t border-slate-100">
                 <td className="px-2 py-2">
-                  <Link href={`/facilities/${facility.id}`} className="text-sky-600 hover:underline">
+                  <Link href={`/facilities/${facility.id}`} className="text-emerald-600 hover:underline">
                     {facility.name}
                   </Link>
                 </td>

@@ -53,7 +53,7 @@ export default async function FacilityDetailPage(
 
   return (
     <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
-      <Link href="/" className="text-sm text-sky-600 hover:underline">
+      <Link href="/" className="text-sm text-emerald-600 hover:underline">
         ← 検索に戻る
       </Link>
 
@@ -119,7 +119,7 @@ export default async function FacilityDetailPage(
       <Section title="予約・空き状況">
         <Row label="予約">
           {f.usage.reservationUrl ? (
-            <a href={f.usage.reservationUrl} target="_blank" rel="noreferrer" className="text-sky-600 hover:underline">
+            <a href={f.usage.reservationUrl} target="_blank" rel="noreferrer" className="text-emerald-600 hover:underline">
               予約ページへ
             </a>
           ) : (
@@ -128,7 +128,7 @@ export default async function FacilityDetailPage(
         </Row>
         <Row label="空き状況">
           {f.officialAvailabilityUrl ? (
-            <a href={f.officialAvailabilityUrl} target="_blank" rel="noreferrer" className="text-sky-600 hover:underline">
+            <a href={f.officialAvailabilityUrl} target="_blank" rel="noreferrer" className="text-emerald-600 hover:underline">
               公式の空き状況を見る →
             </a>
           ) : (
@@ -142,7 +142,7 @@ export default async function FacilityDetailPage(
       {/* 優先度6: 公式サイト */}
       <Section title="公式サイト">
         {f.officialUrl ? (
-          <a href={f.officialUrl} target="_blank" rel="noreferrer" className="text-sky-600 hover:underline">
+          <a href={f.officialUrl} target="_blank" rel="noreferrer" className="text-emerald-600 hover:underline">
             公式サイトを見る →
           </a>
         ) : (
@@ -202,7 +202,7 @@ export default async function FacilityDetailPage(
         <ul className="space-y-1 text-sm">
           {f.sources.map((s, i) => (
             <li key={i}>
-              <a href={s.url} target="_blank" rel="noreferrer" className="text-sky-600 hover:underline">
+              <a href={s.url} target="_blank" rel="noreferrer" className="text-emerald-600 hover:underline">
                 {s.name}
               </a>
               <span className="ml-2 text-xs text-slate-400">

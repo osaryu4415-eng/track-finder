@@ -16,8 +16,8 @@ describe('施設マスタの不変条件（Flutter版51テストの主要項目�
     expect(new Set(numbers).size).toBe(numbers.length);
   });
 
-  it('443施設が移行されている', () => {
-    expect(facilities.length).toBe(443);
+  it('445施設が移行されている', () => {
+    expect(facilities.length).toBe(445);
   });
 
   it('47都道府県すべてに1施設以上ある', () => {

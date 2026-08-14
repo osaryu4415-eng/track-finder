@@ -149,7 +149,7 @@ describe('Supabase投入シミュレーション: 443施設を入れても壊れ
     expect(hasNull).toBe(true);
     // null を false に変換していないこと（null の件数が0になっていない）。
     expect(facilities.filter((f) => f.usage.individualUse === null).length).toBe(414);
-    expect(facilities.filter((f) => f.usage.individualUse === true).length).toBe(29);
+    expect(facilities.filter((f) => f.usage.individualUse === true).length).toBe(31);
     expect(facilities.filter((f) => f.usage.individualUse === false).length).toBe(0);
   });
 });

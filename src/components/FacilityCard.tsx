@@ -23,7 +23,7 @@ export function FacilityCard({
   return (
     <Link
       href={`/facilities/${f.id}`}
-      className="block rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-300 hover:shadow-md"
+      className="block rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-2">
         <h3 className="text-base font-semibold text-slate-900">
@@ -41,7 +41,7 @@ export function FacilityCard({
       <p className="mt-1 text-sm text-slate-500">
         📍 {fullAddress(f)}
         {distanceKm !== undefined && (
-          <span className="ml-2 text-sky-600">現在地から {distanceKm.toFixed(1)}km</span>
+          <span className="ml-2 text-emerald-600">現在地から {distanceKm.toFixed(1)}km</span>
         )}
       </p>
 

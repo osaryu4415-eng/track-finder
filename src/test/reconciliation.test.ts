@@ -40,11 +40,12 @@ describe('JAAF449件とWeb443施設の差分（再現可能性）', () => {
     }
   });
 
-  it('443（Web施設数）と449（JAAF掲載数）の差は、JAAF一覧に無い独自登録施設の数で説明できる', () => {
-    // Web側の443件のうち、JAAF番号を持つのは425件（registeredSeparate 375 + registeredMerged 50）。
-    // 残り18件はJAAF一覧に無い、または未確定のため番号を持たない独自登録施設。
+  it('445（Web施設数）と449（JAAF掲載数）の差は、JAAF一覧に無い独自登録施設の数で説明できる', () => {
+    // Web側の445件のうち、JAAF番号を持つのは425件（registeredSeparate 375 + registeredMerged 50）。
+    // 残り20件はJAAF一覧に無い、または未確定のため番号を持たない独自登録施設
+    // （東新小岩運動場・和田堀公園第２陸上競技場を追加した分、18→20に増加）。
     const nonJaafNumbered = facilities.filter((f) => f.jaafNumber === null).length;
-    expect(facilities.length).toBe(443);
-    expect(nonJaafNumbered).toBe(443 - 425);
+    expect(facilities.length).toBe(445);
+    expect(nonJaafNumbered).toBe(445 - 425);
   });
 });

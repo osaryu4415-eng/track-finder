@@ -64,14 +64,14 @@ export function ResultsView({ facilities }: { facilities: Facility[] }) {
           <button
             type="button"
             onClick={() => setView('list')}
-            className={`rounded-md px-3 py-1 ${view === 'list' ? 'bg-sky-600 text-white' : 'text-slate-600'}`}
+            className={`rounded-md px-3 py-1 ${view === 'list' ? 'bg-emerald-600 text-white' : 'text-slate-600'}`}
           >
             一覧
           </button>
           <button
             type="button"
             onClick={() => setView('map')}
-            className={`rounded-md px-3 py-1 ${view === 'map' ? 'bg-sky-600 text-white' : 'text-slate-600'}`}
+            className={`rounded-md px-3 py-1 ${view === 'map' ? 'bg-emerald-600 text-white' : 'text-slate-600'}`}
           >
             地図
           </button>

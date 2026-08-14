@@ -19,13 +19,13 @@ describe('Phase10: 回帰確認', () => {
     expect(reconciliation.length).toBe(449);
   });
 
-  it('443施設が欠落していない', () => {
-    expect(facilities.length).toBe(443);
+  it('445施設が欠落していない', () => {
+    expect(facilities.length).toBe(445);
   });
 
-  it('公認/非公認が壊れていない（427/16）', () => {
+  it('公認/非公認が壊れていない（427/18）', () => {
     expect(facilities.filter((f) => f.facilityType === 'certified').length).toBe(427);
-    expect(facilities.filter((f) => f.facilityType === 'nonCertified').length).toBe(16);
+    expect(facilities.filter((f) => f.facilityType === 'nonCertified').length).toBe(18);
   });
 
   it('大学28施設が既定で除外される', () => {

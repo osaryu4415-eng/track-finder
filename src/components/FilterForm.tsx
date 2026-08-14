@@ -76,7 +76,7 @@ export function FilterForm() {
         />
         <button
           type="submit"
-          className="shrink-0 rounded bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700"
+          className="shrink-0 rounded bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
         >
           検索
         </button>
@@ -90,7 +90,7 @@ export function FilterForm() {
         <span>
           絞り込み条件
           {activeFilterCount > 0 && (
-            <span className="ml-1.5 rounded-full bg-sky-100 px-1.5 py-0.5 text-xs text-sky-700">
+            <span className="ml-1.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-xs text-emerald-700">
               {activeFilterCount}
             </span>
           )}
