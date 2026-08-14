@@ -1,0 +1,16 @@
+import Link from 'next/link';
+
+export function SiteHeader() {
+  return (
+    <div className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-2.5">
+        <Link href="/" className="text-sm font-bold text-slate-900">
+          🏃 Track Finder
+        </Link>
+        <Link href="/favorites" className="text-sm text-rose-500 hover:underline">
+          ♥ お気に入り
+        </Link>
+      </div>
+    </div>
+  );
+}

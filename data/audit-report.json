@@ -1,0 +1,22 @@
+[
+  {
+    "category": "sameAddressCoLocatedFacilities",
+    "severity": "info",
+    "message": "住所「岩手県北上市相去町高前檀地内」に本競技場と補助/第2競技場が併設（別施設として正常）: jaaf-031020(北上/031020), jaaf-033190(北上陸上補助/033190)"
+  },
+  {
+    "category": "sameAddressCoLocatedFacilities",
+    "severity": "info",
+    "message": "住所「兵庫県三木市志染町三津田 1708」に本競技場と補助/第2競技場が併設（別施設として正常）: jaaf-281070(兵庫県立三木総合/281070), jaaf-283150(兵庫県立三木総合防災公園第二/283150)"
+  },
+  {
+    "category": "generalUseFalseCount",
+    "severity": "info",
+    "message": "generalUse=false（公式確認済みで利用不可）: 0件。falseはnull(未記載)と別に管理されている"
+  },
+  {
+    "category": "lastCheckedAtMissing",
+    "severity": "info",
+    "message": "lastCheckedAtが無い施設: 0件"
+  }
+]
