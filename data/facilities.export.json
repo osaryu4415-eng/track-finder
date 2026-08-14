@@ -417,6 +417,13 @@
         "url": "https://www.city.katsushika.lg.jp/tourism/1002753/1030217/1032636.html",
         "checkedAt": "2026-08-15T00:00:00.000",
         "isPrimary": true
+      },
+      {
+        "type": "officialPdf",
+        "name": "東新小岩運動場陸上競技場 利用予定表（葛飾区）",
+        "url": "https://www.city.katsushika.lg.jp/_res/projects/default_project/_page_/001/035/382/rikuzyoukyougizyou.pdf",
+        "checkedAt": "2026-08-15T00:00:00.000",
+        "isPrimary": false
       }
     ],
     "lastCheckedAt": "2026-08-15T00:00:00.000"
@@ -460,12 +467,23 @@
     "usage": {
       "individualUse": true,
       "generalUse": null,
-      "openingHours": null,
+      "openingHours": "トラック利用 9:00〜19:00（4月・9〜3月）／9:00〜20:00（5〜8月）。フィールド利用 9:00〜17:00（4〜10月・3月）／9:00〜16:00（11〜2月）",
       "closedDays": "毎週月曜日（整備日）。団体利用・優先利用がある日",
       "reservationUrl": null,
       "reservationRequired": null
     },
     "fees": [
+      {
+        "kind": "individual",
+        "amount": 0,
+        "unit": "無料開放日",
+        "target": null,
+        "conditions": null,
+        "description": "毎週水曜日・毎月第1日曜日・毎月第3土曜日、および予定表に予約の記載が無い日は無料開放",
+        "sourceUrl": "https://www.tokyo-park.or.jp/park/wadabori/news/2026/wada_sch_8_9_2.html",
+        "verification": "officialVerified",
+        "checkedAt": null
+      },
       {
         "kind": "rental",
         "amount": null,
@@ -478,7 +496,7 @@
         "checkedAt": null
       }
     ],
-    "feeNote": "個人利用料金は公式サイトに記載なし。",
+    "feeNote": null,
     "operator": "公益財団法人東京都公園協会",
     "officialUrl": "https://www.tokyo-park.or.jp/park/wadabori/facility/index.html",
     "officialAvailabilityUrl": null,
@@ -490,6 +508,13 @@
         "url": "https://www.tokyo-park.or.jp/park/wadabori/facility/index.html",
         "checkedAt": "2026-08-15T00:00:00.000",
         "isPrimary": true
+      },
+      {
+        "type": "otherOfficial",
+        "name": "団体貸切等予定について（8・9月分）｜和田堀公園（東京都公園協会）",
+        "url": "https://www.tokyo-park.or.jp/park/wadabori/news/2026/wada_sch_8_9_2.html",
+        "checkedAt": "2026-08-15T00:00:00.000",
+        "isPrimary": false
       }
     ],
     "lastCheckedAt": "2026-08-15T00:00:00.000"
